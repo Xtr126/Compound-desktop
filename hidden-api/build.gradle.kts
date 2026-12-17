@@ -1,0 +1,17 @@
+plugins {
+    id("com.android.library")
+}
+
+android {
+    namespace = "xtr.compound.hiddenapi"
+    compileSdk = 37
+
+    defaultConfig {
+        consumerProguardFiles("consumer-rules.pro")
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}

@@ -1,0 +1,2 @@
+-keep class xtr.compound.** { *; }
+-keep class xtr.compound.**$* { *; }
