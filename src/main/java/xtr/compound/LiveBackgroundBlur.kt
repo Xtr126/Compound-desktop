@@ -226,13 +226,13 @@ class LiveBackgroundBlur(
     companion object {
         private const val MAX_LIVE_TINT_ALPHA = 0x66
 
-        internal fun fallbackTint(opacityPercent: Int, nightMode: Boolean): Int {
+        fun fallbackTint(opacityPercent: Int, nightMode: Boolean): Int {
             val alpha = opacityPercent.coerceIn(0, 100) * 255 / 100
             return if (nightMode) argb(alpha, 0x18, 0x1A, 0x20)
             else argb(alpha, 0xF4, 0xF5, 0xF8)
         }
 
-        internal fun liveTint(opacityPercent: Int, nightMode: Boolean): Int {
+        fun liveTint(opacityPercent: Int, nightMode: Boolean): Int {
             // BackgroundBlurDrawable draws its color over the blurred pixels. Applying the full
             // fallback opacity here masks the blur (80% black at the default setting). Keep the
             // live tint translucent while preserving the slider's relative strength.
@@ -243,7 +243,7 @@ class LiveBackgroundBlur(
 
         private fun argb(alpha: Int, red: Int, green: Int, blue: Int) =
             (alpha shl 24) or (red shl 16) or (green shl 8) or blue
-        internal fun themeTint(opacityPercent: Int, nightMode: Boolean): Int {
+        fun themeTint(opacityPercent: Int, nightMode: Boolean): Int {
             val alpha = opacityPercent.coerceIn(0, 100) * 255 / 100
             val base = if (nightMode) 0xFF181A20.toInt() else 0xFFF4F5F8.toInt()
             return (alpha shl 24) or (base and 0x00FFFFFF)
