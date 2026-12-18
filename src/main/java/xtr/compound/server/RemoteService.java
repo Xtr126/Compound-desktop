@@ -6,12 +6,14 @@ import android.content.Intent;
 import android.graphics.Point;
 import android.hardware.display.VirtualDisplay;
 import android.os.Bundle;
+import android.os.IBinder;
 import android.os.RemoteException;
+import android.os.ServiceManager;
 import android.util.Log;
 import android.view.Display;
+import android.view.IWindowManager;
 import android.view.InputEvent;
 import android.view.Surface;
-import android.view.WindowManagerGlobal;
 
 import androidx.annotation.Keep;
 
@@ -370,12 +372,19 @@ public class RemoteService extends IRemoteService.Stub {
         Input.injectInputEvent(event);
     }
 
+    private static IWindowManager getWindowManagerService() {
+        IBinder binder = ServiceManager.getService("window");
+        IWindowManager wm = binder != null ? IWindowManager.Stub.asInterface(binder) : null;
+        if (wm == null) throw new IllegalStateException("Window manager service is unavailable");
+        return wm;
+    }
+
     @Override public int getBaseDisplayDensity(int displayId) throws RemoteException {
-        return WindowManagerGlobal.getWindowManagerService().getBaseDisplayDensity(displayId);
+        return getWindowManagerService().getBaseDisplayDensity(displayId);
     }
 
     @Override public void getBaseDisplaySize(int displayId, Point baseSize) throws RemoteException {
-        WindowManagerGlobal.getWindowManagerService().getBaseDisplaySize(displayId, baseSize);
+        getWindowManagerService().getBaseDisplaySize(displayId, baseSize);
     }
 
     /** Handles Shizuku's reserved UserService transaction (AIDL ID 16777114 + FIRST_CALL_TRANSACTION). */

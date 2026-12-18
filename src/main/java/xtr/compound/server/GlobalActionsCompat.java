@@ -1,6 +1,8 @@
 package xtr.compound.server;
 
-import android.view.WindowManagerGlobal;
+import android.os.IBinder;
+import android.os.ServiceManager;
+import android.view.IWindowManager;
 
 import java.lang.reflect.Method;
 
@@ -9,7 +11,8 @@ final class GlobalActionsCompat {
     private GlobalActionsCompat() { }
 
     static void show() throws ReflectiveOperationException {
-        Object windowManager = WindowManagerGlobal.getWindowManagerService();
+        IBinder binder = ServiceManager.getService("window");
+        Object windowManager = binder != null ? IWindowManager.Stub.asInterface(binder) : null;
         if (windowManager == null) throw new IllegalStateException("Window manager service is unavailable");
         Method showGlobalActions = windowManager.getClass().getMethod("showGlobalActions");
         showGlobalActions.setAccessible(true);
