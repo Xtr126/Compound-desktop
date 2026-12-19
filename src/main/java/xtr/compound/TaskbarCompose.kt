@@ -56,6 +56,8 @@ fun TaskbarContent(
     iconsOnly: Boolean,
     activeKey: String?,
     serviceStatus: String?,
+    startMenuIconRes: Int,
+    tintStartMenuIcon: Boolean = true,
     onStart: () -> Unit,
     onStartLongPress: () -> Unit,
     onBack: () -> Unit,
@@ -78,13 +80,14 @@ fun TaskbarContent(
         val compact = maxWidth < 720.dp
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
             TaskbarButton(
-                icon = R.drawable.blissos_logo_black,
+                icon = startMenuIconRes,
                 description = stringResource(R.string.open_start_menu),
                 width = 60.dp,
                 onClick = onStart,
                 onLongClick = onStartLongPress,
                 iconSize = 24.dp,
-                tooltip = serviceStatus
+                tooltip = serviceStatus,
+                tint = tintStartMenuIcon
             )
             TaskbarButton(R.drawable.ic_sysbar_back, stringResource(R.string.back_in_focused_app), 48.dp, onBack)
             TaskbarButton(R.drawable.ic_sysbar_home, stringResource(R.string.minimize_all_windows), 48.dp, onHome)
@@ -256,7 +259,8 @@ private fun TaskbarButton(
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
     iconSize: androidx.compose.ui.unit.Dp = 20.dp,
-    tooltip: String? = null
+    tooltip: String? = null,
+    tint: Boolean = true
 ) {
     Box(
         Modifier.width(width).fillMaxHeight()
@@ -270,7 +274,7 @@ private fun TaskbarButton(
             painter = painterResource(icon),
             contentDescription = null,
             modifier = Modifier.size(iconSize),
-            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface)
+            colorFilter = if (tint) ColorFilter.tint(MaterialTheme.colorScheme.onSurface) else null
         )
     }
 }

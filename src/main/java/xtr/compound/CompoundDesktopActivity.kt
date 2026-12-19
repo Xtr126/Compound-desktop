@@ -36,7 +36,7 @@ import xtr.compound.server.RunningTask
 import java.util.concurrent.Executors
 
 /** Base Desktop UI Activity; Binder work runs on workers and is reconciled on the main thread. */
-open class CompoundDesktopActivity : AppCompatActivity() {
+abstract class CompoundDesktopActivity : AppCompatActivity() {
     protected lateinit var binding: ActivityFullscreenBinding
     protected lateinit var windows: DesktopWindowController
     protected lateinit var appearance: AppearanceSettings
@@ -92,6 +92,13 @@ open class CompoundDesktopActivity : AppCompatActivity() {
 
     /** Subclasses may return true if they display their own setup UI instead of the default dialog. */
     protected open fun onShowSetupDialog(): Boolean = false
+
+    /** Drawable resource for the taskbar start menu button icon. */
+    protected abstract val startMenuIconRes: Int
+
+    /** Whether to tint the start menu icon to match the taskbar foreground color. */
+    protected open val tintStartMenuIcon: Boolean
+        get() = true
 
     /** Called once desktop views and controllers are created. */
     protected open fun onDesktopInitialized() {}
@@ -151,6 +158,8 @@ open class CompoundDesktopActivity : AppCompatActivity() {
                     iconsOnly = taskbarIconsOnly,
                     activeKey = activeTaskKey,
                     serviceStatus = taskbarServiceStatus,
+                    startMenuIconRes = startMenuIconRes,
+                    tintStartMenuIcon = tintStartMenuIcon,
                     onStart = {
                         binding.startMenu.visibility = if (binding.startMenu.visibility == View.VISIBLE) View.INVISIBLE else View.VISIBLE
                         legacyMenuBlur.refresh()
