@@ -136,8 +136,8 @@ class DesktopWindowController(
         val binding = AppWindowBinding.inflate(android.view.LayoutInflater.from(context), container, false)
         binding.title.text = title
         binding.title.icon = icon.mutate()
-        val width = minOf(dp(400), container.width.takeIf { it > 0 } ?: dp(400))
-        val height = minOf(dp(600), container.height.takeIf { it > 0 } ?: dp(600))
+        val width = minOf(dp(520), container.width.takeIf { it > 0 } ?: dp(520))
+        val height = minOf(dp(640), container.height.takeIf { it > 0 } ?: dp(640))
         val state = DesktopWindowState(width, height)
         if (container.width > 0 && container.height > 0) {
             val centeredX = ((container.width - width) / 2).coerceAtLeast(0)
