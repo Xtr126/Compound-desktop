@@ -27,6 +27,9 @@ public class VirtualDisplayUtils {
     private static final int VIRTUAL_DISPLAY_FLAG_TOUCH_FEEDBACK_DISABLED = 1 << 13;
     private static final int VIRTUAL_DISPLAY_FLAG_OWN_FOCUS = 1 << 14;
     private static final int VIRTUAL_DISPLAY_FLAG_DEVICE_DISPLAY_GROUP = 1 << 15;
+    // Prevents virtual displays from stealing top focus from the host activity on API 34+;
+    // requires VIRTUAL_DISPLAY_FLAG_TRUSTED and VIRTUAL_DISPLAY_FLAG_OWN_FOCUS (both set below).
+    private static final int VIRTUAL_DISPLAY_FLAG_STEAL_TOP_FOCUS_DISABLED = 1 << 16;
 
     private final Context context;
 
@@ -91,7 +94,8 @@ public class VirtualDisplayUtils {
                     | VIRTUAL_DISPLAY_FLAG_TOUCH_FEEDBACK_DISABLED;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 flags |= VIRTUAL_DISPLAY_FLAG_OWN_FOCUS
-                        | VIRTUAL_DISPLAY_FLAG_DEVICE_DISPLAY_GROUP;
+                        | VIRTUAL_DISPLAY_FLAG_DEVICE_DISPLAY_GROUP
+                        | VIRTUAL_DISPLAY_FLAG_STEAL_TOP_FOCUS_DISABLED;
             }
         }
         return flags;
