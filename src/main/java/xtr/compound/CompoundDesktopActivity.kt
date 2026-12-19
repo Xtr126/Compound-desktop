@@ -100,6 +100,15 @@ abstract class CompoundDesktopActivity : AppCompatActivity() {
     protected open val tintStartMenuIcon: Boolean
         get() = true
 
+    /** Whether to show the Exit desktop action in the Start Menu. */
+    protected open val showExitDesktopButton: Boolean
+        get() = true
+
+    /** Called when the user selects Exit desktop from the Start Menu. */
+    protected open fun onExitDesktop() {
+        finish()
+    }
+
     /** Called once desktop views and controllers are created. */
     protected open fun onDesktopInitialized() {}
 
@@ -197,7 +206,8 @@ abstract class CompoundDesktopActivity : AppCompatActivity() {
                             addCategory(Intent.CATEGORY_OPENABLE); type = "*/*"
                         })
                     },
-                    onPower = { withService { it.showPowerMenu() } }
+                    onPower = { withService { it.showPowerMenu() } },
+                    onExit = if (showExitDesktopButton) ::onExitDesktop else null
                 )
             }
         }

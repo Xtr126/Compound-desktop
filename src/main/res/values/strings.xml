@@ -21,6 +21,7 @@
     <string name="device_settings">Device settings</string>
     <string name="open_files">Open files</string>
     <string name="power_menu">Power menu</string>
+    <string name="exit_desktop">Exit desktop</string>
     <string name="minimize_all_windows">Minimize all windows</string>
     <string name="back_in_focused_app">Back in focused app</string>
     <string name="refresh_running_tasks">Refresh running tasks</string>

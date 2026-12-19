@@ -60,7 +60,8 @@ fun StartMenuContent(
     onAppearance: () -> Unit,
     onConfigure: () -> Unit,
     onFiles: () -> Unit,
-    onPower: () -> Unit
+    onPower: () -> Unit,
+    onExit: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val apps = remember(context) {
@@ -100,6 +101,9 @@ fun StartMenuContent(
                 MenuAction(R.drawable.ic_tune_24, stringResource(R.string.configure_settings), onConfigure)
                 MenuAction(R.drawable.baseline_folder_open_24, stringResource(R.string.open_files), onFiles)
                 MenuAction(android.R.drawable.ic_lock_power_off, stringResource(R.string.power_menu), onPower, enabled = powerEnabled)
+                if (onExit != null) {
+                    MenuAction(R.drawable.ic_exit_desktop_24, stringResource(R.string.exit_desktop), onExit)
+                }
             }
         }
 
